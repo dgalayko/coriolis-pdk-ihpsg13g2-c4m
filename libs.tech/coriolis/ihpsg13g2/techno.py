@@ -82,6 +82,9 @@ analogTechnologyTable = \
     , ('minSpacing'        , 'pSD'                  , 0.31       , Length           , 'pSD.b')
     , ('minArea'           , 'pSD'                  , 0.25       , Area             , 'pSD.k')
     , ('minEnclosure'      , 'pSD'    , 'Activ'     , 0.18       , Length|Asymmetric, 'pSD.c')
+    # The intrinsic gate is Activ intersect GatPoly, not the whole poly wire.
+    # This MOS stack uses the LV gate (ThickGateOx is not generated).
+    , ('minGateEnclosure'  , 'pSD'    , 'GatPoly'   , (0.30, 0.30), Length|Asymmetric, 'pSD.i')
     # When N+ is implicit, MOS stacks must space the explicit pSD mask
     # from the opposite (N+) active region, not from an nSD mask edge.
     # Use the conservative maximum for both well contexts: pSD.d = 0.18
